@@ -203,3 +203,9 @@ Ces comportements reposent sur la documentation et n'ont pas tous été observé
 - présence de `usage.bucket` sur les événements d'ingestion (sinon : repli décrit plus haut) ;
 - lecture des tuiles de dashboards (champ `query` des tuiles de type `data`) et attribution du volume déjà facturé à un dashboard (via `client.source`) ;
 - réponse de l'API des buckets (`/platform/storage/management/v1/bucket-definitions`).
+
+---
+
+## 8. Licence
+
+Apache License 2.0, voir [LICENSE](LICENSE). Le logiciel est fourni « en l'état », sans garantie ; les coûts affichés sont des estimations.
