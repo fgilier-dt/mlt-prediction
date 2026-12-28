@@ -208,4 +208,4 @@ Ces comportements reposent sur la documentation et n'ont pas tous été observé
 
 ## 8. Licence
 
-Apache License 2.0, voir [LICENSE](LICENSE). Le logiciel est fourni « en l'état », sans garantie ; les coûts affichés sont des estimations.
+Apache License 2.0, voir [LICENSE](LICENSE) et [NOTICE](NOTICE) (Frederic Gilier, Dynatrace). Le logiciel est fourni « en l'état », sans garantie ; les coûts affichés sont des estimations.
