@@ -1,0 +1,59 @@
+{
+  "environmentUrl": "https://<tenant>.apps.dynatrace.com",
+  "build": {
+    "sourceRoot": "src"
+  },
+  "app": {
+    "id": "my.grail.log.cost.predictor",
+    "name": "MLT Prediction",
+    "version": "0.9.1",
+    "description": "Grail cost today and prediction: logs, metrics, traces, dashboards.",
+    "scopes": [
+      {
+        "name": "storage:logs:read",
+        "comment": "Measure bytes scanned by a DQL query"
+      },
+      {
+        "name": "storage:buckets:read",
+        "comment": "Required to read logs buckets"
+      },
+      {
+        "name": "storage:bucket-definitions:read",
+        "comment": "Read configured retention of log buckets"
+      },
+      {
+        "name": "environment-api:credentials:read",
+        "comment": "Read the OAuth client stored in the credential vault (server side only)"
+      },
+      {
+        "name": "app-settings:objects:read",
+        "comment": "Read the team rates saved in the app settings"
+      },
+      {
+        "name": "app-settings:objects:write",
+        "comment": "Save the team rates in the app settings"
+      },
+      {
+        "name": "storage:system:read",
+        "comment": "Read log billing events in dt.system.events to prefill current usage"
+      },
+      {
+        "name": "document:documents:read",
+        "comment": "List dashboards and read the DQL of their tiles"
+      },
+      {
+        "name": "storage:spans:read",
+        "comment": "Measure bytes scanned by trace tiles"
+      },
+      {
+        "name": "storage:metrics:read",
+        "comment": "Measure bytes scanned by metric tiles"
+      },
+      {
+        "name": "storage:events:read",
+        "comment": "Measure bytes scanned by event tiles"
+      }
+    ],
+    "icon": "./assets/icon.svg"
+  }
+}

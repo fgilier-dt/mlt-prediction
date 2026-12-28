@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.dynatrace.com/docs-assets/schema_strict_apps.json",
+  "dynatrace": "1",
+  "schemaId": "team-rates",
+  "version": "0.0.2",
+  "summaryPattern": "{source}",
+  "displayName": "Team rates",
+  "description": "Rate card shared by all users of the Grail log cost predictor",
+  "multiObject": true,
+  "maxObjects": 1,
+  "ordered": false,
+  "ownerBasedAccessControl": true,
+  "properties": {
+    "ingestPerGiB": { "displayName": "Ingest & Process per GiB", "type": "text", "nullable": false, "default": "0.2" },
+    "retainPerGiBDay": { "displayName": "Retain per GiB-day", "type": "text", "nullable": false, "default": "0.0007" },
+    "queryPerGiBScanned": { "displayName": "Query per GiB scanned", "type": "text", "nullable": false, "default": "0.0035" },
+    "retainIncludedQueriesPerGiBDay": { "displayName": "Retain with included queries per GiB-day", "type": "text", "nullable": false, "default": "0.02" },
+    "currency": { "displayName": "Currency", "type": "text", "nullable": false, "default": "USD" },
+    "extra": { "displayName": "Metrics and traces rates (JSON)", "type": "text", "nullable": false, "default": "{}" },
+    "source": { "displayName": "Source", "type": "text", "nullable": false, "default": "list prices" }
+  }
+}
