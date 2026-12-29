@@ -16,6 +16,7 @@ import { RatesTab } from "./tabs/RatesTab";
 import { SettingsTab } from "./tabs/SettingsTab";
 import { DocView } from "./tabs/DocView";
 import { Logo } from "./Logo";
+import { themeFromTextColor } from "./lib/theme";
 import { useT, sourceLabel } from "./i18n";
 
 type TabId = "overview" | "logs" | "metrics" | "traces" | "dashboards" | "rates" | "settings";
@@ -44,6 +45,18 @@ export function App() {
   const TAB_LABEL: Record<TabId, string> = { overview: t("Overview"), logs: t("Logs"), metrics: t("Metrics"), traces: t("Traces"), dashboards: t("Dashboards"), rates: t("Rate card"), settings: t("Settings") };
   const [tab, setTab] = useState<TabId>("overview");
   const [showDoc, setShowDoc] = useState(false);
+  // native controls (dropdown lists…) need to know the host theme, or they show light text on a white popup
+  const [theme, setTheme] = useState<"dark" | "light">("light");
+  useEffect(() => {
+    const detect = () => { const el = document.querySelector(".app"); if (el) setTheme(themeFromTextColor(getComputedStyle(el).color)); };
+    detect();
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    mq?.addEventListener("change", detect);
+    const mo = new MutationObserver(detect);
+    for (const n of [document.documentElement, document.body]) mo.observe(n, { attributes: true });
+    return () => { mq?.removeEventListener("change", detect); mo.disconnect(); };
+  }, [showDoc]);
+  const appClass = `app theme-${theme}`;
 
   // ---- rates: team rates > this browser's copy > list prices
   const saved = useMemo(loadSavedRates, []);
@@ -95,10 +108,10 @@ export function App() {
     setLoading(false);
   };
 
-  if (showDoc) return <Flex flexDirection="column" gap={16} padding={24} className="app"><DocView onBack={() => setShowDoc(false)} /></Flex>;
+  if (showDoc) return <Flex flexDirection="column" gap={16} padding={24} className={appClass}><DocView onBack={() => setShowDoc(false)} /></Flex>;
 
   return (
-    <Flex flexDirection="column" gap={16} padding={24} className="app">
+    <Flex flexDirection="column" gap={16} padding={24} className={appClass}>
       <header className="hero">
         <Logo size={64} />
         <div className="hero-text">

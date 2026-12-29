@@ -11,7 +11,7 @@ Elle couvre les **métriques, les logs et les traces** : coût actuel (déduit d
 > Les coûts sont des **estimations** calculées à partir des événements de facturation et des tarifs utilisés. Ce n'est pas une facture. Pour les chiffres contractuels : *Account Management > Subscription*.
 
 - Identifiant de l'app : `my.grail.log.cost.predictor`
-- Version documentée : 0.9.1
+- Version documentée : 0.9.2
 
 ---
 

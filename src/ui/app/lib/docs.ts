@@ -12,7 +12,7 @@ export type Block =
 export interface Section { title: string; blocks: Block[] }
 export interface Doc { title: string; subtitle: string; version: string; sections: Section[] }
 
-export const DOC_VERSION = "0.9.1";
+export const DOC_VERSION = "0.9.2";
 
 const EN: Doc = {
   title: "Metrics, Logs, Traces Prediction",

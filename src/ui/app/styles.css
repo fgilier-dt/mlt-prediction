@@ -114,3 +114,9 @@ h4 { margin: 12px 0 0; }
   .doc section { break-inside: auto; }
   .doc h2, .doc table, .doc tr { break-inside: avoid; }
 }
+
+/* native controls follow the host theme (dropdown popups were white with light text in dark mode) */
+.app.theme-dark { color-scheme: dark; }
+.app.theme-light { color-scheme: light; }
+.app.theme-dark select, .app.theme-dark select option, .app.theme-dark select optgroup { background-color: #1e1f33; color: #e8e8f0; }
+.app.theme-light select, .app.theme-light select option, .app.theme-light select optgroup { background-color: #fff; color: #1a1a2a; }
